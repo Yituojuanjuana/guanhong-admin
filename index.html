@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>官鸿传媒助手 · 管理面板</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f4f6fa;--panel:#fff;--line:#e6eaf2;--line2:#eef1f7;
+  --txt:#111827;--muted:#6b7280;--muted2:#9aa3b2;
+  --brand:#1b5fe0;--brand2:#3b82f6;--brand-weak:#eaf1ff;
+  --ok:#16a34a;--ok-weak:#e8f7ee;--warn:#d97706;--warn-weak:#fdf3e3;--bad:#dc2626;--bad-weak:#fdecec;
+  --radius:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 10px 26px rgba(16,24,40,.06);
+}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand);text-decoration:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d6dbe6;border-radius:8px;border:2px solid var(--bg)}
+.hide{display:none!important}
+
+/* ---------- 登录 ---------- */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:380px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 26px 24px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#1b5fe0,#0b3ea8);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;letter-spacing:.5px;
+  box-shadow:0 8px 18px rgba(27,95,224,.28)}
+.login-card h1{font-size:19px;margin:16px 0 4px}
+.login-card p.sub{margin:0 0 22px;color:var(--muted);font-size:13px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 13px;background:#fbfcfe;outline:none;transition:.15s}
+.inp:focus{border-color:var(--brand2);background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+textarea.inp{height:auto;min-height:84px;padding:11px 13px;resize:vertical;line-height:1.6}
+.btn{height:40px;padding:0 16px;border-radius:10px;background:#f1f4fa;color:#334155;font-weight:500;transition:.15s;display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap}
+.btn:hover{background:#e8edf7}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#1a56cc}
+.btn.danger{background:var(--bad-weak);color:var(--bad)}
+.btn.danger:hover{background:#fbdada}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.ghost:hover{background:#f7f9fd}
+.btn.block{width:100%;height:46px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:9px}
+.advanced{margin-top:4px}
+.advanced summary{color:var(--muted2);font-size:12.5px;cursor:pointer;list-style:none}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary:before{content:"⚙ ";opacity:.7}
+.err{background:var(--bad-weak);color:#b91c1c;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;line-height:1.55}
+
+/* ---------- 框架 ---------- */
+#app{display:grid;grid-template-columns:236px 1fr;min-height:100%}
+#side{background:#0f172a;color:#cbd5e1;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 20px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#2f7cf6,#0b3ea8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.brand b{color:#fff;font-size:14.5px;font-weight:600;letter-spacing:.2px}
+.brand span{display:block;font-size:11.5px;color:#7c8aa3;font-weight:400;margin-top:1px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#aeb9cc;font-size:13.5px;transition:.15s;text-align:left;width:100%}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.on{background:var(--brand);color:#fff;font-weight:500;box-shadow:0 6px 16px rgba(27,95,224,.35)}
+.nav-item .ic{width:18px;text-align:center;font-size:14px;opacity:.95}
+.nav-item .cnt{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.14);border-radius:20px;padding:1px 7px}
+.nav-foot{margin-top:auto;padding:12px 10px 2px;font-size:11.5px;color:#5f6c85;line-height:1.7;border-top:1px solid rgba(255,255,255,.07)}
+main{min-width:0;display:flex;flex-direction:column}
+#topbar{display:flex;align-items:center;gap:12px;padding:18px 26px 14px;position:sticky;top:0;background:rgba(244,246,250,.92);backdrop-filter:blur(8px);z-index:20}
+#topbar h2{margin:0;font-size:19px;font-weight:600;letter-spacing:.2px}
+#topbar .sub{font-size:12.5px;color:var(--muted2);margin-top:2px}
+#topbar .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+#view{padding:0 26px 40px;flex:1}
+.card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6)}
+.sect{margin-bottom:18px}
+.sect-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.sect-head h3{margin:0;font-size:14.5px;font-weight:600}
+.sect-head .hint{font-size:12px;color:var(--muted2)}
+.sect-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* ---------- 概览 ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:16px 16px 14px;border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+.stat .k{font-size:12.5px;color:var(--muted)}
+.stat .v{font-size:26px;font-weight:650;letter-spacing:-.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:11.5px;color:var(--muted2);margin-top:4px}
+.stat.alert .v{color:var(--bad)}
+.due-list{display:flex;flex-direction:column}
+.due-row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line2);font-size:13px}
+.due-row:first-child{border-top:none}
+.due-row .who{font-weight:500}
+.due-row .f{color:var(--muted)}
+.due-row .t{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12.5px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted2);font-size:13px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:8px 12px;padding:16px;font-size:13px}
+.kv .k{color:var(--muted)}
+.kv .v{word-break:break-all;color:#1f2937}
+
+/* ---------- 用户 ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.search{position:relative;flex:1;min-width:180px;max-width:340px}
+.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:11px;padding:0 12px 0 34px;background:var(--panel);outline:none}
+.search input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.search .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:#475569}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ulist{border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.urow{display:grid;grid-template-columns:26px 40px minmax(120px,1.4fr) 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);transition:.12s;cursor:pointer}
+.urow:hover{background:#fafcff}
+.urow:first-child{border-top:none}
+.urow.sel{background:#f2f7ff}
+.urow .cb{width:17px;height:17px;border:1.5px solid #c7cfdd;border-radius:5px;display:flex;align-items:center;justify-content:center;background:#fff}
+.urow.sel .cb{background:var(--brand);border-color:var(--brand);color:#fff;font-size:11px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--brand-weak);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.urow .nm{font-weight:500;font-size:13.5px;display:flex;align-items:center;gap:6px;min-width:0}
+.urow .nm .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .meta{font-size:11.5px;color:var(--muted2);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500}
+.tag.on{background:var(--ok-weak);color:#15803d}
+.tag.off{background:#f1f3f8;color:#8a94a6}
+.tag.warn{background:var(--warn-weak);color:#b45309}
+.tag.bad{background:var(--bad-weak);color:#b91c1c}
+.fbadges{display:flex;gap:4px;flex-wrap:wrap}
+.fb{height:22px;padding:0 7px;border-radius:6px;font-size:11px;display:inline-flex;align-items:center;gap:3px;background:#f4f6fb;color:#98a1b2;border:1px solid transparent}
+.fb.on{background:var(--ok-weak);color:#15803d;border-color:#cdeed9}
+.fb.exp{background:var(--warn-weak);color:#b45309;border-color:#f6e2bf}
+.urow .go{color:var(--muted2);font-size:16px}
+.batchbar{position:sticky;bottom:18px;margin:14px auto 0;display:flex;gap:10px;align-items:center;background:#0f172a;color:#e2e8f0;border-radius:13px;padding:10px 14px;box-shadow:0 14px 34px rgba(15,23,42,.28);width:fit-content;max-width:100%;flex-wrap:wrap}
+.batchbar select{height:34px;border-radius:9px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;padding:0 8px}
+.batchbar .n{font-size:12.5px;color:#94a3b8}
+
+/* ---------- 抽屉 ---------- */
+#mask{position:fixed;inset:0;background:rgba(15,23,42,.34);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+#mask.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;height:100%;width:440px;max-width:100%;background:var(--panel);z-index:50;
+  transform:translateX(102%);transition:transform .24s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(15,23,42,.18)}
+#drawer.on{transform:none}
+.dr-head{padding:18px 20px 14px;border-bottom:1px solid var(--line2);display:flex;align-items:flex-start;gap:12px}
+.dr-head h3{margin:0;font-size:16px}
+.dr-head .id{font-size:11.5px;color:var(--muted2);margin-top:3px;word-break:break-all}
+.dr-body{padding:16px 20px 28px;overflow:auto;flex:1}
+.dr-close{margin-left:auto;width:30px;height:30px;border-radius:8px;color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center}
+.dr-close:hover{background:#f1f4fa}
+.frow{padding:12px 0;border-top:1px solid var(--line2)}
+.frow:first-of-type{border-top:none}
+.frow .top{display:flex;align-items:center;gap:8px}
+.frow .top .nm{font-size:13.5px;font-weight:500}
+.frow .top .st{margin-left:auto;font-size:12px;color:var(--muted2)}
+.frow .ops{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mini{height:30px;padding:0 10px;border-radius:8px;background:#f1f4fa;color:#475569;font-size:12px}
+.mini:hover{background:#e6ecf8}
+.mini.on{background:var(--brand);color:#fff}
+.mini.off{background:var(--bad-weak);color:var(--bad)}
+.danger-zone{margin-top:20px;border:1px solid #f3d6d6;background:#fffafa;border-radius:12px;padding:14px}
+.danger-zone h4{margin:0 0 10px;font-size:12.5px;color:#b91c1c;font-weight:600}
+.danger-zone .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- 表格/表单 ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:11px 16px;background:#fbfcfe;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.2px}
+.shared-tbl{display:block}
+.shared-cards{display:none}
+.scard{padding:12px 14px;border-top:1px solid var(--line2)}
+.scard:first-child{border-top:none}
+.scard .top{display:flex;align-items:center;gap:8px}
+.scard .top .nm{font-weight:500;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scard .meta{font-size:12px;color:var(--muted);margin-top:4px;word-break:break-all}
+.scard .ops{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pager{display:flex;align-items:center;gap:10px;justify-content:center;padding:12px;font-size:12.5px;color:var(--muted)}
+.form{padding:18px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.form .field{margin:0}
+.form .full{grid-column:1/-1}
+.switch{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#475569}
+.switch input{display:none}
+.switch .track{width:40px;height:23px;border-radius:20px;background:#d7dde8;position:relative;transition:.18s}
+.switch .track:after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.18s}
+.switch input:checked+.track{background:var(--brand)}
+.switch input:checked+.track:after{transform:translateX(17px)}
+
+/* ---------- toast / modal ---------- */
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#0f172a;color:#fff;font-size:13px;padding:10px 16px;border-radius:11px;box-shadow:0 12px 30px rgba(15,23,42,.3);animation:tin .2s ease-out;max-width:80vw}
+.toast.ok{background:#0f7a3d}
+.toast.bad{background:#b91c1c}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.36)}
+#modal.on{display:flex}
+.modal-card{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:400px;box-shadow:0 30px 70px rgba(15,23,42,.3)}
+.modal-card h3{margin:0 0 8px;font-size:16px}
+.modal-card p{margin:0 0 18px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.modal-card .row{display:flex;gap:9px;justify-content:flex-end}
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{padding:40px;text-align:center;color:var(--muted2);font-size:13px}
+
+@media (max-width:860px){
+  #app{grid-template-columns:1fr}
+  #side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:2px;z-index:30;border-top:1px solid rgba(255,255,255,.08)}
+  .brand,.nav-foot{display:none}
+  .nav-item{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;border-radius:9px;justify-content:center}
+  .nav-item .ic{font-size:16px}
+  .nav-item .cnt{position:absolute;transform:translate(14px,-10px);margin:0;font-size:10px}
+  #topbar{padding:14px 16px 10px}
+  #topbar h2{font-size:17px}
+  #view{padding:0 16px 96px}
+  #drawer{width:100%}
+  .urow{grid-template-columns:24px 34px 1fr auto;gap:9px;padding:11px 12px}
+  .urow .fbadges{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat .v{font-size:22px}
+  .shared-tbl{display:none}
+  .shared-cards{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="login">
+  <div class="login-card">
+    <div class="logo">官鸿</div>
+    <h1>管理面板</h1>
+    <p class="sub">官鸿传媒助手 · 账号与订阅管理</p>
+    <div id="login-err" class="err hide"></div>
+    <div class="field">
+      <label>管理员口令</label>
+      <input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="请输入口令">
+    </div>
+    <button id="login-btn" class="btn primary block" data-act="login">进入面板</button>
+    <details class="advanced" style="margin-top:16px">
+      <summary>高级设置</summary>
+      <div class="field" style="margin-top:10px">
+        <label>接口地址</label>
+        <input id="base-inp" class="inp" type="text" spellcheck="false">
+      </div>
+      <div style="font-size:11.5px;color:var(--muted2);line-height:1.6">口令连续输错 5 次会锁定 10 分钟。</div>
+    </details>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div id="app" class="hide">
+  <aside id="side">
+    <div class="brand">
+      <div class="mark">官鸿</div>
+      <div><b>管理面板</b><span>官鸿传媒助手</span></div>
+    </div>
+    <button class="nav-item on" data-act="nav" data-view="overview"><span class="ic">◈</span>概览</button>
+    <button class="nav-item" data-act="nav" data-view="users"><span class="ic">◉</span>用户<span class="cnt" id="nav-users">0</span></button>
+    <button class="nav-item" data-act="nav" data-view="cards"><span class="ic">◫</span>卡密</button>
+    <button class="nav-item" data-act="nav" data-view="limits"><span class="ic">⚑</span>注册限额</button>
+    <button class="nav-item" data-act="nav" data-view="policy"><span class="ic">⟳</span>更新策略</button>
+    <button class="nav-item" data-act="nav" data-view="shared"><span class="ic">☁</span>共享账号池<span class="cnt" id="nav-shared">0</span></button>
+    <div class="nav-foot">
+      <div id="foot-ip">IP：—</div>
+      <div style="margin-top:6px"><a href="javascript:void 0" data-act="logout" style="color:#7c8aa3">退出登录</a></div>
+    </div>
+  </aside>
+  <main>
+    <header id="topbar">
+      <div>
+        <h2 id="ttl">概览</h2>
+        <div class="sub" id="tsub">—</div>
+      </div>
+      <div class="right">
+        <button class="btn ghost sm" data-act="refresh">刷新</button>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="mask" data-act="close-drawer"></div>
+<aside id="drawer"></aside>
+<div id="toast"></div>
+<div id="modal"></div>
+
+<script>
+(function(){
+"use strict";
+
+var DEFAULT_BASE = "https://qkhbmwwycdcqrmjcywmo.supabase.co/functions/v1/license-api";
+var FEATURES = [
+  {key:"autohome",  label:"汽车之家", ic:"🚗"},
+  {key:"dongchedi", label:"懂车帝",   ic:"🚙"}
+];
+var FNAME = {}; FEATURES.forEach(function(f){FNAME[f.key]=f;});
+
+var S = {
+  base: localStorage.getItem("gh.base") || DEFAULT_BASE,
+  secret: sessionStorage.getItem("gh.secret") || "",
+  view: "overview",
+  users: [], cards: [], limits: [], policy: null, shared: [],
+  sharedErr: "", sharedQ: "", sharedPlat: "all", sharedPage: 1,
+  q: "", status: "all", sel: {}, openUser: null,
+  loadedAt: 0, busy: false, ip: ""
+};
+
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+};
+
+/* ---------- 时间 ---------- */
+function toDate(v){
+  if(v===null||v===undefined||v===""||v===0) return null;
+  if(typeof v==="number"){ var n = v < 1e12 ? v*1000 : v; var d=new Date(n); return isNaN(d)?null:d; }
+  var d2 = new Date(v); return isNaN(d2)?null:d2;
+}
+function fmtDate(v){
+  var d = toDate(v); if(!d) return "—";
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+function fmtDT(v){
+  var d = toDate(v); if(!d) return "—";
+  return fmtDate(v)+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function daysLeft(v){
+  var d = toDate(v); if(!d) return null;
+  return Math.ceil((d.getTime()-Date.now())/86400000);
+}
+
+/* ---------- 网络 ---------- */
+function request(action, params){
+  var body = {secret: S.secret, action: action};
+  if(params) for(var k in params) if(Object.prototype.hasOwnProperty.call(params,k)) body[k]=params[k];
+  return fetch(S.base.replace(/\/+$/,"")+"/admin", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  }).then(function(r){
+    return r.text().then(function(t){
+      var data;
+      try{ data = JSON.parse(t); }catch(e){ throw new Error("服务返回非 JSON（HTTP "+r.status+"）"); }
+      if(!r.ok || data.ok===false){
+        var err = new Error(data.msg || ("请求失败（HTTP "+r.status+"）"));
+        err.code = data.code || r.status;
+        err.reason = data.reason;
+        err.retryAfter = data.retryAfter;
+        throw err;
+      }
+      return data;
+    });
+  });
+}
+
+/* ---------- UI 基础 ---------- */
+function toast(msg, kind){
+  var el = document.createElement("div");
+  el.className = "toast" + (kind ? " "+kind : "");
+  el.textContent = msg;
+  $("toast").appendChild(el);
+  setTimeout(function(){ el.style.opacity="0"; el.style.transition="opacity .25s"; }, 2300);
+  setTimeout(function(){ el.remove(); }, 2650);
+}
+function confirmBox(title, text, danger){
+  return new Promise(function(resolve){
+    var m = $("modal");
+    m.innerHTML = '<div class="modal-card"><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p>'+
+      '<div class="row"><button class="btn" data-m="0">取消</button>'+
+      '<button class="btn '+(danger?"danger":"primary")+'" data-m="1">确定</button></div></div>';
+    m.classList.add("on");
+    m.onclick = function(e){
+      var b = e.target.closest("[data-m]");
+      if(!b) return;
+      m.classList.remove("on"); m.onclick=null;
+      resolve(b.getAttribute("data-m")==="1");
+    };
+  });
+}
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ toast("已复制","ok"); }, function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  var ta = document.createElement("textarea");
+  ta.value = t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast("已复制","ok"); }catch(e){ toast("复制失败，请手动选择","bad"); }
+  ta.remove();
+}
+function btnBusy(btn, on, text){
+  if(!btn) return;
+  if(on){ btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+  else { btn.disabled = false; if(btn.dataset.html) btn.innerHTML = btn.dataset.html; }
+}
+
+/* ---------- 用户数据派生 ---------- */
+function isPerm(v){
+  if(v===undefined || v===null || v==="") return true;
+  if(v===0 || v==="0") return true;
+  return false;
+}
+function feat(u, key){
+  var d = (u.featureDetail || {})[key] || {};
+  var enabled = !!d.enabled;
+  var allowed = d.allowed === undefined ? enabled : !!d.allowed;
+  var exp = d.expiresAt;
+  // 后端对永久授权会回 expiresAt=0 / daysLeft=0，这里统一按「永久」处理
+  var perm = isPerm(exp) || (d.daysLeft===0 && isPerm(exp));
+  var dl;
+  if(perm){ dl = null; }
+  else if(d.daysLeft===undefined || d.daysLeft===null){ dl = daysLeft(exp); }
+  else { dl = d.daysLeft; }
+  return {enabled:enabled, allowed:allowed, expiresAt:exp, daysLeft:dl, permanent:perm};
+}
+function activeFeats(u){
+  return FEATURES.filter(function(f){ return feat(u,f.key).allowed; });
+}
+function expiringSoon(u){
+  return activeFeats(u).some(function(f){ var d=feat(u,f.key).daysLeft; return d!==null && d!==undefined && d>=0 && d<=7; });
+}
+function maskId(id){ return String(id||"").slice(0,8); }
+
+/* ---------- 登录 ---------- */
+function showLogin(msg){
+  $("app").classList.add("hide");
+  $("login").classList.remove("hide");
+  $("base-inp").value = S.base;
+  var e = $("login-err");
+  if(msg){ e.textContent = msg; e.classList.remove("hide"); } else e.classList.add("hide");
+  setTimeout(function(){ try{$("pw").focus();}catch(_){} }, 80);
+}
+function doLogin(){
+  var pw = $("pw").value.trim();
+  var base = $("base-inp").value.trim() || DEFAULT_BASE;
+  if(!pw){ showLogin("请输入口令"); return; }
+  S.secret = pw; S.base = base;
+  var btn = $("login-btn"); btnBusy(btn, true);
+  request("debugIp").then(function(d){
+    localStorage.setItem("gh.base", S.base);
+    sessionStorage.setItem("gh.secret", S.secret);
+    S.ip = d.ip || "";
+    $("login").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("foot-ip").textContent = "IP：" + (S.ip || "未知") + (d.source && d.source!=="none" ? "（"+d.source+"）" : "");
+    toast("登录成功","ok");
+    loadAll();
+  }).catch(function(err){
+    S.secret = ""; sessionStorage.removeItem("gh.secret");
+    var m = err.message || "登录失败";
+    if(err.reason==="admin_locked" && err.retryAfter) m = "口令错误次数过多，" + Math.ceil(err.retryAfter/60) + " 分钟后再试";
+    showLogin(m);
+  }).then(function(){ btnBusy(btn, false); });
+}
+
+/* ---------- 加载 ---------- */
+function loadAll(){
+  return Promise.all([
+    request("listUsers").then(function(d){ S.users = d.users || []; }).catch(swallow),
+    request("listCards").then(function(d){ S.cards = d.cards || []; }).catch(swallow),
+    request("listRegLimits").then(function(d){ S.limits = d.limits || []; }).catch(swallow),
+    request("getUpdatePolicy").then(function(d){ S.policy = d.policy || null; }).catch(swallow),
+    loadShared()
+  ]).then(function(){
+    S.loadedAt = Date.now();
+    $("nav-users").textContent = S.users.length;
+    if($("nav-shared")) $("nav-shared").textContent = S.shared.length;
+    render();
+  });
+}
+// 共享账号池单独加载：失败不再静默吞掉，记到 S.sharedErr，由 renderShared 显示「加载失败 + 原因 + 重试」。
+function loadShared(){
+  return request("listSharedAccounts").then(function(d){
+    S.shared = d.accounts || [];
+    S.sharedErr = "";
+  }).catch(function(e){
+    S.shared = [];
+    S.sharedErr = (e && e.message) || "加载失败";
+    if(e && (e.code===403 || e.code===429)) toast(e.message,"bad");
+  });
+}
+function swallow(e){
+  if(e && (e.code===403 || e.code===429)) { toast(e.message,"bad"); }
+  return null;
+}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  var titles = {overview:"概览", users:"用户", cards:"卡密", limits:"注册限额", policy:"更新策略", shared:"共享账号池"};
+  $("ttl").textContent = titles[S.view] || "";
+  $("tsub").textContent = S.loadedAt ? ("更新于 "+fmtDT(S.loadedAt)) : "加载中…";
+  document.querySelectorAll(".nav-item").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-view")===S.view);
+  });
+  if(!S.loadedAt){ $("view").innerHTML = '<div class="loading">加载中…</div>'; return; }
+  if(S.view==="overview") renderOverview();
+  else if(S.view==="users") renderUsers();
+  else if(S.view==="cards") renderCards();
+  else if(S.view==="limits") renderLimits();
+  else if(S.view==="policy") renderPolicy();
+  else if(S.view==="shared") renderShared();
+}
+
+/* --- 概览 --- */
+function renderOverview(){
+  var blocked = S.users.filter(function(u){ return u.blocked; }).length;
+  var bound = S.users.filter(function(u){ return (u.machineCount||0)>0; }).length;
+  var due = [];
+  S.users.forEach(function(u){
+    FEATURES.forEach(function(f){
+      var d = feat(u,f.key);
+      if(d.allowed && d.daysLeft!==null && d.daysLeft!==undefined && d.daysLeft>=0 && d.daysLeft<=7){
+        due.push({u:u, f:f, d:d});
+      }
+    });
+  });
+  due.sort(function(a,b){ return a.d.daysLeft-b.d.daysLeft; });
+  var unusedCards = S.cards.filter(function(c){ return !c.usedAt; }).length;
+  var sharedTotal = (S.shared||[]).length;
+  var day0 = new Date(); day0.setHours(0,0,0,0);
+  var sharedToday = (S.shared||[]).filter(function(a){ return Number(a.firstSeenAt||0) >= day0.getTime(); }).length;
+  var sharedPlat = {};
+  (S.shared||[]).forEach(function(a){ var k=String(a.platform||"other"); sharedPlat[k]=(sharedPlat[k]||0)+1; });
+
+  var h = '<div class="stats">';
+  h += stat("账号总数", S.users.length, "注册用户");
+  h += stat("已封禁", blocked, "无法登录", blocked>0);
+  h += stat("已绑设备", bound, "最多 1 台/账号");
+  h += stat("7 天内到期", due.length, "需要续期的订阅", due.length>0);
+  h += stat("未用卡密", unusedCards, "卡密库余量");
+  h += stat("共享账号池", sharedTotal, "今日新增 "+sharedToday+" · 汽车之家 "+(sharedPlat.autohome||0)+" · 懂车帝 "+(sharedPlat.dcd||0));
+  h += '</div>';
+  if(S.sharedErr) h += '<div class="err">共享账号池加载失败：'+esc(S.sharedErr)+'</div>';
+
+  h += '<div class="sect"><div class="sect-head"><h3>即将到期的订阅</h3><span class="hint">7 天内，按紧急程度排序</span></div>';
+  h += '<div class="card due-list">';
+  if(!due.length) h += '<div class="empty">暂时没有临期订阅</div>';
+  else due.slice(0,12).forEach(function(x){
+    h += '<div class="due-row" data-act="open-user" data-id="'+esc(x.u.id)+'" style="cursor:pointer">'+
+      '<span class="who">'+esc(x.u.username||x.u.id)+'</span>'+
+      '<span class="f">'+x.f.ic+' '+x.f.label+'</span>'+
+      '<span class="t tag '+(x.d.daysLeft<=2?"bad":"warn")+'">'+(x.d.daysLeft===0?"今天到期":("剩 "+x.d.daysLeft+" 天"))+'</span></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="sect"><div class="sect-head"><h3>当前状态</h3></div><div class="card kv">';
+  h += kv("接口地址", S.base);
+  h += kv("出口 IP", S.ip || "—");
+  h += kv("更新版本", S.policy ? (S.policy.version || "—") : "—");
+  h += kv("强制更新", S.policy ? (S.policy.force ? "是" : "否") : "—");
+  h += '</div></div>';
+
+  $("view").innerHTML = h;
+}
+function stat(k,v,d,alert){
+  return '<div class="stat'+(alert?" alert":"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+(d||"")+'</div></div>';
+}
+function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
+
+/* --- 用户 --- */
+function renderUsers(){
+  var h = '<div class="toolbar">';
+  h += '<div class="search"><span class="i">⌕</span><input id="q" placeholder="搜索用户名 / ID / 邮箱 / 设备" value="'+esc(S.q)+'"></div>';
+  var chips = [["all","全部"],["active","有订阅"],["blocked","已封禁"],["due","7 天内到期"],["nofeat","无订阅"]];
+  h += '<div class="chips">'+chips.map(function(c){
+    return '<button class="chip'+(S.status===c[0]?" on":"")+'" data-act="status" data-v="'+c[0]+'">'+c[1]+'</button>';
+  }).join("")+'</div>';
+  h += '<button class="btn ghost sm" data-act="clear-sel" style="margin-left:auto">清空勾选</button>';
+  h += '</div>';
+  h += '<div class="ulist" id="ulist"></div>';
+  h += '<div id="batch-wrap"></div>';
+  $("view").innerHTML = h;
+  renderUserRows();
+  $("q").addEventListener("input", function(e){ S.q = e.target.value; renderUserRows(); });
+}
+function filteredUsers(){
+  var q = S.q.trim().toLowerCase();
+  return S.users.filter(function(u){
+    if(q){
+      var hay = [u.username,u.id,u.email].concat(u.machineIds||[]).join(" ").toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    if(S.status==="blocked") return !!u.blocked;
+    if(S.status==="active") return activeFeats(u).length>0;
+    if(S.status==="due") return expiringSoon(u);
+    if(S.status==="nofeat") return activeFeats(u).length===0;
+    return true;
+  }).sort(function(a,b){
+    var ta = toDate(a.lastLoginAt), tb = toDate(b.lastLoginAt);
+    return (tb?tb.getTime():0) - (ta?ta.getTime():0);
+  });
+}
+function renderUserRows(){
+  var list = filteredUsers();
+  var box = $("ulist");
+  if(!box) return;
+  if(!list.length){
+    box.innerHTML = '<div class="empty">'+(S.users.length? "没有符合条件的账号" : "还没有账号注册")+'</div>';
+  } else {
+    box.innerHTML = list.map(function(u){
+      var af = activeFeats(u);
+      var fbs = FEATURES.map(function(f){
+        var d = feat(u,f.key);
+        var cls = d.allowed ? "on" : (d.enabled ? "exp" : "");
+        return '<span class="fb '+cls+'" title="'+f.label+'">'+f.ic+'</span>';
+      }).join("");
+      var meta = [];
+      meta.push('<span>ID '+esc(maskId(u.id))+'</span>');
+      meta.push('<span>设备 '+(u.machineCount||0)+'/1</span>');
+      if(u.createdAt) meta.push('<span>注册 '+fmtDate(u.createdAt)+'</span>');
+      if(!u.lastLoginAt) meta.push('<span>从未登录</span>');
+      var tags = "";
+      if(u.blocked) tags += '<span class="tag bad">已封禁</span>';
+      else if(!af.length) tags += '<span class="tag off">无订阅</span>';
+      else if(expiringSoon(u)) tags += '<span class="tag warn">临期</span>';
+      else {
+        var allPerm = af.every(function(f){ return feat(u,f.key).permanent; });
+        tags += allPerm ? '<span class="tag on">永久订阅</span>' : '<span class="tag on">'+af.length+' 项订阅</span>';
+      }
+      var selCls = S.sel[u.id] ? " sel" : "";
+      return '<div class="urow'+selCls+'" data-act="open-user" data-id="'+esc(u.id)+'">'+
+        '<div class="cb" data-act="toggle-sel" data-id="'+esc(u.id)+'">'+(S.sel[u.id]?"✓":"")+'</div>'+
+        '<div class="ava">'+esc((u.username||"?").slice(0,1).toUpperCase())+'</div>'+
+        '<div><div class="nm"><span class="txt">'+esc(u.username||"(未命名)")+'</span>'+tags+'</div>'+
+        '<div class="meta">'+meta.join("")+'</div></div>'+
+        '<div class="fbadges">'+fbs+'</div>'+
+        '<div class="go">›</div></div>';
+    }).join("");
+  }
+  renderBatchBar();
+}
+function renderBatchBar(){
+  var ids = Object.keys(S.sel).filter(function(k){ return S.sel[k]; });
+  var wrap = $("batch-wrap");
+  if(!wrap) return;
+  if(!ids.length){ wrap.innerHTML=""; return; }
+  wrap.innerHTML = '<div class="batchbar">'+
+    '<span class="n">已选 '+ids.length+' 个账号</span>'+
+    '<select id="batch-feat">'+FEATURES.map(function(f){return '<option value="'+f.key+'">'+f.label+'</option>';}).join("")+'</select>'+
+    '<select id="batch-days">'+
+      '<option value="7">7 天</option><option value="30" selected>30 天</option>'+
+      '<option value="90">90 天</option><option value="365">365 天</option>'+
+      '<option value="">永久</option></select>'+
+    '<button class="btn primary sm" data-act="batch-grant">批量开通</button>'+
+    '<button class="btn sm" data-act="clear-sel">取消</button></div>';
+}
+
+/* --- 抽屉 --- */
+function openUser(id){
+  var u = S.users.filter(function(x){ return x.id===id; })[0];
+  if(!u) return;
+  S.openUser = u.id;
+  var dr = $("drawer");
+  var h = '<div class="dr-head"><div style="min-width:0"><h3>'+esc(u.username||"(未命名)")+'</h3>'+
+    '<div class="id">'+esc(u.id)+'</div></div>'+
+    '<button class="dr-close" data-act="close-drawer">×</button></div>';
+  h += '<div class="dr-body">';
+
+  h += '<div class="card kv" style="border:1px solid var(--line2);box-shadow:none;margin-bottom:16px">';
+  h += kv("注册时间", fmtDate(u.createdAt));
+  h += kv("最近登录", u.lastLoginAt ? fmtDT(u.lastLoginAt) : "从未登录");
+  h += kv("最近在线", u.lastSeenAt ? fmtDT(u.lastSeenAt) : "—");
+  h += kv("登录次数", (u.loginCount || 0) + " 次");
+  h += kv("设备绑定", (u.machineCount||0)+" / "+(u.maxDevices||1)+((u.deviceInfo && u.deviceInfo.hostname) ? "（"+u.deviceInfo.hostname+"）" : ""));
+  h += kv("账号状态", u.blocked ? "已封禁" : "正常");
+  h += '</div>';
+
+  h += '<div class="sect-head" style="margin-bottom:4px"><h3 style="font-size:13px">订阅管理</h3>'+
+       '<span class="hint">单独开关，可设到期时间</span></div>';
+  FEATURES.forEach(function(f){
+    var d = feat(u,f.key);
+    var st, cls="";
+    if(d.allowed){
+      st = d.permanent ? "已开通 · 永久" : ("已开通 · 剩 "+d.daysLeft+" 天");
+      cls = (d.daysLeft!==null && d.daysLeft!==undefined && d.daysLeft<=7) ? "warn" : "on";
+    } else if(d.enabled){ st = "已过期"; cls="warn"; }
+    else st = "未开通";
+    h += '<div class="frow"><div class="top">'+
+      '<span class="nm">'+f.ic+' '+f.label+'</span>'+
+      '<span class="st tag '+(cls||"off")+'">'+st+'</span></div>'+
+      '<div class="ops">'+
+        '<button class="mini" data-act="grant" data-f="'+f.key+'" data-days="7">+7天</button>'+
+        '<button class="mini" data-act="grant" data-f="'+f.key+'" data-days="30">+30天</button>'+
+        '<button class="mini" data-act="grant" data-f="'+f.key+'" data-days="90">+90天</button>'+
+        '<button class="mini" data-act="grant" data-f="'+f.key+'" data-days="365">+365天</button>'+
+        '<button class="mini" data-act="grant" data-f="'+f.key+'" data-days="">永久</button>'+
+        (d.enabled ? '<button class="mini off" data-act="revoke" data-f="'+f.key+'">关闭</button>' : "")+
+      '</div></div>';
+  });
+
+  h += '<div class="danger-zone"><h4>设备与安全</h4><div class="row">'+
+    '<button class="btn sm ghost" data-act="unbind">解绑设备</button>'+
+    '<button class="btn sm ghost" data-act="revoke-tokens">强制下线</button>'+
+    '<button class="btn sm '+(u.blocked?"primary":"danger")+'" data-act="block">'+(u.blocked?"解封账号":"封禁账号")+'</button>'+
+    '</div><div style="font-size:11.5px;color:var(--muted2);margin-top:9px;line-height:1.6">解绑设备与强制下线都会让该账号的登录失效，用户需重新登录。</div></div>';
+
+  h += '</div>';
+  dr.innerHTML = h;
+  dr.classList.add("on");
+  $("mask").classList.add("on");
+}
+function closeDrawer(){
+  S.openUser = null;
+  $("drawer").classList.remove("on");
+  $("mask").classList.remove("on");
+}
+
+/* --- 卡密 --- */
+function renderCards(){
+  var h = '<div class="sect"><div class="sect-head"><h3>生成卡密</h3><span class="hint">用户可在客户端用卡密直接登录/续期</span></div>';
+  h += '<div class="card form">';
+  h += field("数量","cards-count","number","10","1 ~ 500");
+  h += field("有效期（天）","cards-days","number","365","从激活起算");
+  h += '<div class="field"><label>备注前缀</label><input id="cards-prefix" class="inp" placeholder="可留空"></div>';
+  h += '<div class="field full"><button class="btn primary" data-act="gen-cards">生成卡密</button></div>';
+  h += '</div></div>';
+
+  h += '<div class="sect"><div class="sect-head"><h3>卡密库</h3><span class="hint">'+S.cards.length+' 条，未用 '+S.cards.filter(function(c){return !c.usedAt;}).length+' 条</span>'+
+    '<div class="right"><button class="btn ghost sm" data-act="copy-unused">复制全部未用</button></div></div>';
+  h += '<div class="card" style="overflow:auto">';
+  if(!S.cards.length) h += '<div class="empty">还没有卡密</div>';
+  else {
+    h += '<table class="tbl"><thead><tr><th>卡密</th><th>天数</th><th>状态</th><th>创建时间</th><th></th></tr></thead><tbody>';
+    S.cards.slice().reverse().forEach(function(c){
+      var used = !!c.usedAt;
+      h += '<tr><td class="mono">'+esc(c.code)+'</td><td>'+(c.days||"—")+'</td>'+
+        '<td>'+(used ? '<span class="tag off">已使用</span>' : '<span class="tag on">未使用</span>')+'</td>'+
+        '<td>'+fmtDate(c.createdAt)+'</td>'+
+        '<td style="text-align:right"><button class="btn sm ghost" data-act="copy" data-t="'+esc(c.code)+'">复制</button></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div></div>';
+  $("view").innerHTML = h;
+}
+function field(label,id,type,ph,hint){
+  return '<div class="field"><label>'+label+'</label><input id="'+id+'" class="inp" type="'+(type||"text")+'" placeholder="'+(ph||"")+'">'+
+    (hint?'<div style="font-size:11.5px;color:var(--muted2);margin-top:5px">'+hint+'</div>':'')+'</div>';
+}
+
+/* --- 注册限额 --- */
+function renderLimits(){
+  var h = '<div class="sect"><div class="sect-head"><h3>注册限额</h3>'+
+    '<span class="hint">同一设备 / 同一 IP 各最多注册 3 个账号</span></div>';
+  h += '<div class="card" style="overflow:auto">';
+  if(!S.limits.length) h += '<div class="empty">还没有触发过限额的注册记录</div>';
+  else {
+    h += '<table class="tbl"><thead><tr><th>类型</th><th>标识</th><th>已注册</th><th>最近一次</th><th></th></tr></thead><tbody>';
+    S.limits.forEach(function(l){
+      var type = l.type==="fp" ? "设备" : (l.type==="ip" ? "IP" : "其他");
+      var id = String(l.key||"").replace(/^(fp|ip):/,"");
+      h += '<tr><td>'+type+'</td><td class="mono">'+esc(id.length>18?id.slice(0,18)+"…":id)+'</td>'+
+        '<td>'+l.count+'</td><td>'+fmtDT(l.lastAt)+'</td>'+
+        '<td style="text-align:right"><button class="btn sm ghost" data-act="reset-limit" data-key="'+esc(l.key)+'">重置</button></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div></div>';
+  $("view").innerHTML = h;
+}
+
+/* --- 更新策略 --- */
+function renderPolicy(){
+  var p = S.policy || {};
+  var h = '<div class="sect"><div class="sect-head"><h3>更新策略</h3><span class="hint">客户端启动时检查</span></div>';
+  h += '<div class="card form">';
+  h += '<div class="field"><label>版本号</label><input id="p-version" class="inp" value="'+esc(p.version||"")+'" placeholder="1.0.3"></div>';
+  h += '<div class="field"><label>最低可用版本</label><input id="p-required" class="inp" value="'+esc(p.requiredVersion||"")+'" placeholder="留空表示不限制"></div>';
+  h += '<div class="field full"><label>强制更新</label><label class="switch"><input type="checkbox" id="p-force" '+(p.force?"checked":"")+'><span class="track"></span><span>开启后用户必须升级才能继续使用</span></label></div>';
+  h += '<div class="field full"><label>更新说明</label><textarea id="p-notes" class="inp" placeholder="这一段会显示在客户端的更新提示里">'+esc(p.notes||"")+'</textarea></div>';
+  h += '<div class="field full"><label>安装包地址</label><input id="p-url" class="inp" value="'+esc(p.downloadUrl||"")+'" placeholder="留空使用默认代理下载"></div>';
+  h += '<div class="field full"><button class="btn primary" data-act="save-policy">保存策略</button></div>';
+  h += '</div></div>';
+  $("view").innerHTML = h;
+}
+
+function sharedPlatName(p){ return p==="autohome" ? "汽车之家" : (p==="dcd" ? "懂车帝" : (p||"-")); }
+function sharedNick(a){
+  var n=String(a.nick||""), u=String(a.uid||"");
+  if(!n || n===u || /^[0-9a-f]{24,}$/i.test(n)) return "—";
+  return n;
+}
+function maskCookie(ck){
+  ck = String(ck||"");
+  if(!ck) return "—";
+  if(ck.length<=10) return ck.slice(0,2)+"…";
+  return ck.slice(0,4)+"…"+ck.slice(-4);
+}
+
+function renderShared(){
+  var list = S.shared || [];
+  var h = '<div class="sect"><div class="sect-head"><h3>共享账号池</h3><span class="hint">所有客户端已登录过的账号会自动上传到这里（只读汇总）</span></div>';
+  if(S.sharedErr){
+    h += '<div class="err">共享账号池加载失败：'+esc(S.sharedErr)+' <button class="btn sm ghost" data-act="reload-shared">重试</button></div></div>';
+    $("view").innerHTML = h; return;
+  }
+  if(!list.length){
+    h += '<div class="card"><div class="empty">还没有客户端上传账号</div></div></div>';
+    $("view").innerHTML = h; return;
+  }
+  var q = String(S.sharedQ||"").trim().toLowerCase();
+  var plat = S.sharedPlat || "all";
+  var filtered = list.filter(function(a){
+    if(plat!=="all" && String(a.platform||"")!==plat) return false;
+    if(q){
+      var hay = (String(a.nick||"")+" "+String(a.uid||"")).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  var pageSize = 20;
+  var pages = Math.max(1, Math.ceil(filtered.length/pageSize));
+  var page = Math.min(Math.max(1, S.sharedPage||1), pages);
+  S.sharedPage = page;
+  var rows = filtered.slice((page-1)*pageSize, page*pageSize);
+
+  h += '<div class="toolbar"><div class="search"><span class="i">⌕</span><input id="shared-q" placeholder="搜索昵称 / UID" value="'+esc(S.sharedQ||"")+'"></div>';
+  h += '<div class="chips">'+[["all","全部"],["autohome","汽车之家"],["dcd","懂车帝"]].map(function(c){
+    return '<button class="chip'+(plat===c[0]?" on":"")+'" data-act="shared-plat" data-v="'+c[0]+'">'+c[1]+'</button>';
+  }).join("")+'</div>';
+  h += '<span class="hint" style="margin-left:auto;font-size:12px;color:var(--muted2)">共 '+filtered.length+' 条'+(filtered.length===list.length?'':' / 全部 '+list.length)+'</span></div>';
+
+  if(!filtered.length){
+    h += '<div class="card"><div class="empty">没有符合筛选条件的账号</div></div></div>';
+    $("view").innerHTML = h; bindSharedSearch(); return;
+  }
+
+  h += '<div class="card shared-tbl" style="overflow:auto"><table class="tbl"><thead><tr><th>平台</th><th>UID</th><th>昵称</th><th>状态</th><th>来源</th><th>更新时间</th><th>Cookie</th><th></th></tr></thead><tbody>';
+  rows.forEach(function(a){
+    var banned = String(a.ban||"")==="已禁言";
+    var ck = String(a.cookie||"");
+    h += '<tr><td>'+esc(sharedPlatName(a.platform))+'</td>'
+      + '<td class="mono">'+esc(a.uid||"-")+'</td>'
+      + '<td>'+esc(sharedNick(a))+'</td>'
+      + '<td>'+(banned?'<span style="color:#dc2626">已禁言</span>':'正常')+'</td>'
+      + '<td>'+esc(a.source||"client")+'</td>'
+      + '<td>'+fmtDT(a.updatedAt)+'</td>'
+      + '<td class="mono">'+esc(maskCookie(ck))+'</td>'
+      + '<td style="text-align:right;white-space:nowrap"><button class="btn sm ghost" data-act="open-shared" data-id="'+esc(a.id||"")+'">详情</button> '
+      + '<button class="btn sm ghost" data-act="delete-shared" data-id="'+esc(a.id||"")+'">删除</button></td></tr>';
+  });
+  h += '</tbody></table></div>';
+
+  h += '<div class="card shared-cards">';
+  rows.forEach(function(a){
+    var banned = String(a.ban||"")==="已禁言";
+    h += '<div class="scard"><div class="top"><span class="tag '+(a.platform==="autohome"?"on":"")+'">'+esc(sharedPlatName(a.platform))+'</span>'
+      + '<span class="nm">'+esc(sharedNick(a))+'</span>'
+      + (banned?'<span class="tag bad">已禁言</span>':'')+'</div>'
+      + '<div class="meta">UID：'+esc(a.uid||"—")+' · 更新：'+fmtDT(a.updatedAt)+' · Cookie：'+esc(maskCookie(a.cookie))+'</div>'
+      + '<div class="ops"><button class="btn sm ghost" data-act="open-shared" data-id="'+esc(a.id||"")+'">详情</button>'
+      + '<button class="btn sm ghost" data-act="delete-shared" data-id="'+esc(a.id||"")+'">删除</button></div></div>';
+  });
+  h += '</div>';
+
+  if(pages>1){
+    h += '<div class="pager"><button class="btn sm ghost" data-act="shared-page" data-p="'+(page-1)+'"'+(page<=1?' disabled':'')+'>上一页</button>'
+      + '<span>第 '+page+' / '+pages+' 页</span>'
+      + '<button class="btn sm ghost" data-act="shared-page" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+'>下一页</button></div>';
+  }
+  h += '</div>';
+  $("view").innerHTML = h;
+  bindSharedSearch();
+}
+function bindSharedSearch(){
+  var el = $("shared-q");
+  if(!el) return;
+  el.addEventListener("input", function(e){
+    S.sharedQ = e.target.value; S.sharedPage = 1; renderShared();
+    var n = $("shared-q"); if(n){ try{ n.focus(); n.setSelectionRange(n.value.length, n.value.length); }catch(_){} }
+  });
+}
+function openShared(id){
+  var a = null;
+  (S.shared||[]).forEach(function(x){ if(x.id===id) a = x; });
+  if(!a) return;
+  var d = $("drawer");
+  var banned = String(a.ban||"")==="已禁言";
+  var h = '<div class="dr-head"><div style="min-width:0"><h3>'+esc(sharedNick(a))+'</h3><div class="id">'+esc(a.id||"")+'</div></div>'+
+    '<button class="dr-close" data-act="close-drawer">×</button></div>';
+  h += '<div class="dr-body">';
+  h += '<div class="card kv" style="border:1px solid var(--line2);box-shadow:none;margin-bottom:14px">';
+  h += kv("平台", sharedPlatName(a.platform));
+  h += kv("UID", a.uid||"—");
+  h += kv("昵称", sharedNick(a));
+  h += kv("状态", banned?"已禁言":"正常");
+  h += kv("来源", a.source||"client");
+  h += kv("首次发现", fmtDT(a.firstSeenAt));
+  h += kv("最近更新", fmtDT(a.updatedAt));
+  h += '</div>';
+  h += '<div class="sect-head" style="margin-bottom:6px"><h3 style="font-size:13px">Cookie</h3><span class="hint">敏感信息，请勿外传</span></div>';
+  h += '<textarea class="inp" readonly style="width:100%;min-height:110px;word-break:break-all">'+esc(String(a.cookie||""))+'</textarea>';
+  h += '<div style="margin-top:10px"><button class="btn sm ghost" data-act="copy-shared" data-id="'+esc(a.id||"")+'">复制 Cookie</button></div>';
+  h += '</div>';
+  d.innerHTML = h;
+  d.classList.add("on");
+  $("mask").classList.add("on");
+}
+
+/* ---------- 动作 ---------- */
+function currentUser(){ return S.users.filter(function(x){ return x.id===S.openUser; })[0]; }
+
+function grantFeature(userId, feature, days, btn){
+  var body = {userId:userId, feature:feature};
+  if(days===""){ body.expiresAt = null; } else { body.days = Number(days); }
+  btnBusy(btn, true);
+  return request("grantFeature", body).then(function(d){
+    if(d.user) replaceUser(d.user);
+    toast("已开通 "+FNAME[feature].label+(days===""?"（永久）":"（"+days+" 天）"), "ok");
+    return loadUsersOnly();
+  }).catch(function(e){ toast(e.message,"bad"); }).then(function(){ btnBusy(btn,false); });
+}
+function revokeFeature(userId, feature, btn){
+  btnBusy(btn, true);
+  request("revokeFeature", {userId:userId, feature:feature}).then(function(d){
+    if(d.user) replaceUser(d.user);
+    toast("已关闭 "+FNAME[feature].label,"ok");
+    return loadUsersOnly();
+  }).catch(function(e){ toast(e.message,"bad"); }).then(function(){ btnBusy(btn,false); });
+}
+function replaceUser(u){
+  S.users = S.users.map(function(x){ return x.id===u.id ? u : x; });
+}
+function loadUsersOnly(){
+  return request("listUsers").then(function(d){
+    S.users = d.users || [];
+    S.loadedAt = Date.now();
+    $("nav-users").textContent = S.users.length;
+    if(S.view==="users") renderUserRows();
+    if(S.openUser) { var u=currentUser(); if(u) openUser(u.id); else closeDrawer(); }
+    if(S.view==="overview") renderOverview();
+    $("tsub").textContent = "更新于 "+fmtDT(S.loadedAt);
+  });
+}
+
+var ACTIONS = {
+  "login": function(el, e){
+    if(e && e.key && e.key!=="Enter" && e.type==="keydown") return;
+    doLogin();
+  },
+  "logout": function(){
+    S.secret=""; sessionStorage.removeItem("gh.secret"); S.users=[]; S.cards=[]; S.limits=[]; S.policy=null; S.loadedAt=0;
+    S.shared=[]; S.sharedErr=""; S.sharedQ=""; S.sharedPlat="all"; S.sharedPage=1;
+    closeDrawer(); showLogin("");
+  },
+  "nav": function(el){
+    S.view = el.getAttribute("data-view");
+    closeDrawer();
+    render();
+    if(S.view!=="users") $("view").scrollTop = 0;
+  },
+  "refresh": function(el){
+    btnBusy(el, true);
+    S.loadedAt = 0; render();
+    loadAll().then(function(){ btnBusy(el,false); toast("已刷新","ok"); });
+  },
+  "status": function(el){ S.status = el.getAttribute("data-v"); renderUsers(); },
+  "open-user": function(el){ openUser(el.getAttribute("data-id")); },
+  "close-drawer": function(){ closeDrawer(); },
+  "toggle-sel": function(el, e){
+    e.stopPropagation();
+    var id = el.getAttribute("data-id");
+    S.sel[id] = !S.sel[id];
+    renderUserRows();
+  },
+  "clear-sel": function(){ S.sel = {}; renderUserRows(); },
+  "grant": function(el){
+    var u = currentUser(); if(!u) return;
+    grantFeature(u.id, el.getAttribute("data-f"), el.getAttribute("data-days"), el);
+  },
+  "revoke": function(el){
+    var u = currentUser(); if(!u) return;
+    var f = el.getAttribute("data-f");
+    confirmBox("关闭订阅", "确定关闭「"+FNAME[f].label+"」吗？用户将立即失去该功能。", true).then(function(ok){
+      if(ok) revokeFeature(u.id, f, el);
+    });
+  },
+  "block": function(){
+    var u = currentUser(); if(!u) return;
+    var to = !u.blocked;
+    confirmBox(to?"封禁账号":"解封账号", to?("封禁后「"+(u.username||u.id)+"」将无法登录，且现有登录立即失效。"):"解封后该账号可以正常登录。", to).then(function(ok){
+      if(!ok) return;
+      request("block",{userId:u.id, value:to}).then(function(){ toast(to?"已封禁":"已解封","ok"); return loadUsersOnly(); })
+        .catch(function(e){ toast(e.message,"bad"); });
+    });
+  },
+  "unbind": function(){
+    var u = currentUser(); if(!u) return;
+    confirmBox("解绑设备","将清空该账号的硬件指纹绑定并让其登录失效。用户下次登录会重新绑定当前电脑。",true).then(function(ok){
+      if(!ok) return;
+      request("unbindUser",{userId:u.id}).then(function(d){ toast(d.msg||"已解绑","ok"); return loadUsersOnly(); })
+        .catch(function(e){ toast(e.message,"bad"); });
+    });
+  },
+  "revoke-tokens": function(){
+    var u = currentUser(); if(!u) return;
+    request("revokeUserTokens",{userId:u.id}).then(function(d){ toast(d.msg||"已强制下线","ok"); return loadUsersOnly(); })
+      .catch(function(e){ toast(e.message,"bad"); });
+  },
+  "batch-grant": function(el){
+    var ids = Object.keys(S.sel).filter(function(k){ return S.sel[k]; });
+    if(!ids.length) return;
+    var f = $("batch-feat").value, days = $("batch-days").value;
+    var body = {userIds:ids, feature:f};
+    if(days==="") body.expiresAt = null; else body.days = Number(days);
+    btnBusy(el,true);
+    request("grantFeatureBatch", body).then(function(d){
+      toast("已为 "+ids.length+" 个账号开通 "+FNAME[f].label,"ok");
+      S.sel = {};
+      return loadUsersOnly();
+    }).catch(function(e){ toast(e.message,"bad"); }).then(function(){ btnBusy(el,false); });
+  },
+  "delete-shared": function(el){
+    var id = el.getAttribute("data-id");
+    if(!id) return;
+    confirmBox("删除共享账号","删除后该账号将从共享账号池移除（不影响客户端本地账号）。",true).then(function(ok){
+      if(!ok) return;
+      request("deleteSharedAccount",{id:id}).then(function(){ toast("已删除","ok"); closeDrawer(); return loadShared().then(function(){ if($("nav-shared")) $("nav-shared").textContent=S.shared.length; renderShared(); }); })
+        .catch(function(e){ toast(e.message,"bad"); });
+    });
+  },
+  "reload-shared": function(el){
+    btnBusy(el, true);
+    loadShared().then(function(){ renderShared(); btnBusy(el, false); });
+  },
+  "shared-plat": function(el){ S.sharedPlat = el.getAttribute("data-v")||"all"; S.sharedPage = 1; renderShared(); },
+  "shared-page": function(el){ var p = Number(el.getAttribute("data-p")); if(!isNaN(p) && p>=1){ S.sharedPage = p; renderShared(); } },
+  "open-shared": function(el){ openShared(el.getAttribute("data-id")); },
+  "copy-shared": function(el){
+    var id = el.getAttribute("data-id");
+    var a = null; (S.shared||[]).forEach(function(x){ if(x.id===id) a = x; });
+    if(!a) return;
+    confirmBox("复制 Cookie","确定复制该共享账号的 Cookie 到剪贴板吗？",false).then(function(ok){
+      if(ok) copyText(String(a.cookie||""));
+    });
+  },
+  "copy": function(el){ copyText(el.getAttribute("data-t")); },
+  "copy-unused": function(){
+    var codes = S.cards.filter(function(c){ return !c.usedAt; }).map(function(c){ return c.code; });
+    if(!codes.length){ toast("没有未使用的卡密","bad"); return; }
+    copyText(codes.join("\n"));
+  },
+  "gen-cards": function(el){
+    var count = Number(($("cards-count").value||"10").trim());
+    var days = Number(($("cards-days").value||"365").trim());
+    var prefix = ($("cards-prefix").value||"").trim();
+    btnBusy(el,true);
+    request("genCards",{count:count, days:days, prefix:prefix, plan:"pro"}).then(function(d){
+      toast("已生成 "+(d.count||count)+" 个卡密","ok");
+      return request("listCards").then(function(x){ S.cards = x.cards||[]; renderCards(); });
+    }).catch(function(e){ toast(e.message,"bad"); }).then(function(){ btnBusy(el,false); });
+  },
+  "reset-limit": function(el){
+    var key = el.getAttribute("data-key");
+    confirmBox("重置限额","重置后该设备/IP 可以重新注册 3 个账号。",false).then(function(ok){
+      if(!ok) return;
+      request("resetRegLimit",{key:key}).then(function(){ toast("已重置","ok"); return loadAll(); })
+        .catch(function(e){ toast(e.message,"bad"); });
+    });
+  },
+  "save-policy": function(el){
+    var policy = {};
+    var v = $("p-version").value.trim(); if(v) policy.version = v;
+    var r = $("p-required").value.trim(); policy.requiredVersion = r;
+    var n = $("p-notes").value.trim(); if(n) policy.notes = n;
+    var u = $("p-url").value.trim(); if(u) policy.downloadUrl = u;
+    policy.force = $("p-force").checked;
+    btnBusy(el,true);
+    request("setUpdatePolicy",{policy:policy}).then(function(d){
+      S.policy = d.policy || policy;
+      toast("更新策略已保存","ok");
+      renderPolicy();
+    }).catch(function(e){ toast(e.message,"bad"); }).then(function(){ btnBusy(el,false); });
+  }
+};
+
+/* ---------- 事件绑定 ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if(!el) return;
+  var name = el.getAttribute("data-act");
+  var fn = ACTIONS[name];
+  if(!fn) return;
+  if(name==="open-user" && e.target.closest("[data-act='toggle-sel']")) return;
+  fn(el, e);
+});
+$("pw").addEventListener("keydown", function(e){ if(e.key==="Enter") doLogin(); });
+$("base-inp").addEventListener("keydown", function(e){ if(e.key==="Enter") doLogin(); });
+
+/* ---------- 启动 ---------- */
+if(S.secret){
+  $("base-inp").value = S.base;
+  request("debugIp").then(function(d){
+    S.ip = d.ip || "";
+    $("login").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("foot-ip").textContent = "IP：" + (S.ip||"未知") + (d.source && d.source!=="none" ? "（"+d.source+"）" : "");
+    loadAll();
+  }).catch(function(){
+    S.secret = ""; sessionStorage.removeItem("gh.secret"); showLogin("");
+  });
+} else {
+  showLogin("");
+}
+
+})();
+</script>
+</body>
+</html>
